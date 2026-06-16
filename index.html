@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VNROCHA= — Camisas Personalizadas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Bebas+Neue&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header__logo">
+            <span class="logo-icon">&lt;/&gt;</span>
+            <div>
+                <span class="logo-text">VNROCHA</span>
+                <span class="logo-tagline">Paixão por código. Paixão pelo Brasil.</span>
+            </div>
+        </div>
+        <nav class="header__nav">
+            <a href="#inicio">Início</a>
+            <a href="#camisas">Camisas</a>
+            <a href="#personalize">Personalize</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#contato">Contato</a>
+        </nav>
+        <div class="header__cart-wrap">
+            <button class="header__cart" id="headerCart" type="button" aria-label="Abrir carrinho" aria-expanded="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+                <span class="cart-badge" id="cartCount">0</span>
+            </button>
+
+            <div class="cart-dropdown" id="cartDropdown" hidden>
+                <div class="cart-dropdown__header">
+                    <h3>Seu Carrinho</h3>
+                    <button class="cart-dropdown__close" id="closeCart" type="button" aria-label="Fechar carrinho">&times;</button>
+                </div>
+                <p class="cart-empty" id="cartEmpty">Seu carrinho está vazio.</p>
+                <ul class="cart-list" id="cartList"></ul>
+                <div class="cart-dropdown__footer" id="cartFooter" hidden>
+                    <div class="cart-dropdown__total">
+                        <span>Total</span>
+                        <strong id="cartTotal">R$ 0,00</strong>
+                    </div>
+                    <button class="btn btn--yellow btn--checkout btn--full" id="checkoutFromCart" type="button">FINALIZAR COMPRA</button>
+                    <button class="btn btn--outline btn--full" id="continueShopping" type="button">CONTINUAR COMPRANDO</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="cart-overlay" id="cartOverlay" hidden></div>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <div class="hero__content">
+            <div class="hero__badge">
+                <span class="dot"></span>
+                LINHA OFICIAL | SELEÇÃO BRASILEIRA
+            </div>
+            <h1 class="hero__title">
+                VISTA SUA PAIXÃO.<br>
+                <span class="highlight-green">CODE</span> SEU ESTILO.
+            </h1>
+            <p class="hero__desc">
+                Personalize sua camisa do Brasil com seu nome e número.
+                Do seu jeito, com a qualidade que você merece.
+            </p>
+            <div class="hero__features">
+                <div class="hero__feature">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Qualidade Premium
+                </div>
+                <div class="hero__feature">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    Entrega Rápida
+                </div>
+                <div class="hero__feature">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    Compra Segura
+                </div>
+            </div>
+            <a href="#personalize" class="btn btn--yellow">PERSONALIZE AGORA &gt;</a>
+            <p class="hero__comment"><span class="comment-green">/*</span> Sua camisa. Sua história. <span class="comment-green">*/</span></p>
+        </div>
+        <div class="hero__visual">
+            <div class="hero__code-bg">
+                <span class="code-symbol">&lt;/&gt;</span>
+                <pre class="code-snippet">function personalizarCamisa() {
+  const nome = input.value;
+  const numero = selected;
+  return render(nome, numero);
+}</pre>
+            </div>
+            <div class="hero__jerseys">
+                <div class="jersey-card jersey-card--large jersey-card--custom" id="heroJersey1">
+                    <div class="jersey-img-wrap">
+                        <div class="jersey-img-scale">
+                            <img src="imagens/imagem4.png" alt="Camisa personalizada">
+                            <div class="jersey-overlay">
+                                <div class="jersey__badge" aria-hidden="true"></div>
+                                <div class="jersey__name font-classic" id="heroName1">SEU NOME</div>
+                                <div class="jersey__number font-classic" id="heroNumber1">10</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="jersey-card jersey-card--large">
+                    <div class="jersey-img-wrap">
+                        <img src="imagens/imagem2.png" alt="Camisa FELIPE">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main: Customization + Features -->
+    <section class="main-section" id="personalize">
+        <div class="customizer">
+            <h2 class="section-title">PERSONALIZE DO SEU JEITO</h2>
+
+            <div class="step">
+                <label class="step__label"><span class="step__num">01</span> Nome</label>
+                <div class="step__input-wrap">
+                    <input type="text" id="nameInput" class="step__input" placeholder="Digite seu nome" maxlength="15" autocomplete="name" autocapitalize="characters" spellcheck="false">
+                    <span class="step__counter" id="charCounter">0/15</span>
+                </div>
+            </div>
+
+            <div class="step">
+                <label class="step__label"><span class="step__num">02</span> Número</label>
+                <div class="step__options" id="numberOptions">
+                    <button class="option-btn" data-number="2">2</button>
+                    <button class="option-btn" data-number="7">7</button>
+                    <button class="option-btn active" data-number="10">10</button>
+                    <button class="option-btn" data-number="11">11</button>
+                    <button class="option-btn" data-number="9">9</button>
+                    <button class="option-btn option-btn--plus" id="customNumberBtn">+</button>
+                </div>
+            </div>
+
+            <div class="step">
+                <label class="step__label"><span class="step__num">03</span> Tamanho</label>
+                <div class="step__options" id="sizeOptions">
+                    <button class="option-btn option-btn--size" data-size="P">P</button>
+                    <button class="option-btn option-btn--size active" data-size="M">M</button>
+                    <button class="option-btn option-btn--size" data-size="G">G</button>
+                    <button class="option-btn option-btn--size" data-size="GG">GG</button>
+                    <button class="option-btn option-btn--size" data-size="XG">XG</button>
+                </div>
+            </div>
+
+            <div class="step">
+                <label class="step__label"><span class="step__num">04</span> Fonte</label>
+                <div class="step__options" id="fontOptions">
+                    <button class="font-btn active" data-font="classic">
+                        <span class="font-preview font-classic">ABC</span>
+                    </button>
+                    <button class="font-btn" data-font="bold">
+                        <span class="font-preview font-bold">ABC</span>
+                    </button>
+                    <button class="font-btn" data-font="modern">
+                        <span class="font-preview font-modern">ABC</span>
+                    </button>
+                    <button class="font-btn" data-font="mono">
+                        <span class="font-preview font-mono">ABC</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="step">
+                <label class="step__label"><span class="step__num">05</span> Preview</label>
+                <div class="preview-row">
+                    <div class="jersey-card jersey-card--small jersey-card--custom">
+                        <div class="jersey-img-wrap">
+                            <div class="jersey-img-scale">
+                                <img src="imagens/imagem4.png" alt="Preview camisa">
+                                <div class="jersey-overlay">
+                                    <div class="jersey__badge" aria-hidden="true"></div>
+                                    <div class="jersey__name font-classic" id="previewName">SEU NOME</div>
+                                    <div class="jersey__number font-classic" id="previewNumber">10</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="jersey-card jersey-card--small">
+                        <div class="jersey-img-wrap">
+                            <img src="imagens/imagem2.png" alt="Exemplo camisa FELIPE">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="customizer__footer">
+                <div class="customizer__buttons">
+                    <button class="btn btn--green" id="addToCart" type="button">ADICIONAR AO CARRINHO</button>
+                    <div class="customizer__actions">
+                    
+                        <button class="btn btn--yellow btn--checkout" id="checkoutBtn" type="button">FINALIZAR COMPRA</button>
+                    </div>
+                </div>
+                <span class="price">R$ 40,00</span>
+            </div>
+        </div>
+
+        <div class="features" id="sobre">
+            <h2 class="section-title">ORGANIZAÇÃO. EFICIÊNCIA.<br>MODULARIDADE.</h2>
+
+            <div class="feature-card">
+                <div class="feature-card__icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                </div>
+                <div>
+                    <h3>Modularidade</h3>
+                    <p>Opções de personalização organizadas de forma clara e reutilizável.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-card__icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <div>
+                    <h3>Eficiência</h3>
+                    <p>Processo rápido e otimizado para você criar sua camisa em poucos passos.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-card__icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                </div>
+                <div>
+                    <h3>Qualidade de Código</h3>
+                    <p>Estampa de alta qualidade, feita para durar como um código bem escrito.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-card__icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </div>
+                <div>
+                    <h3>Compra 100% Segura</h3>
+                    <p>Seus dados protegidos com criptografia de ponta a ponta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="trust-bar">
+        <div class="trust-bar__comments">
+            <p><span class="comment-slash">//</span> Mais que uma camisa.</p>
+            <p><span class="comment-slash">//</span> É sobre identidade.</p>
+            <p><span class="comment-slash">//</span> É sobre pertencer.</p>
+            <p><span class="comment-slash">//</span> É sobre o Brasil.</p>
+        </div>
+        <div class="trust-bar__items">
+            <div class="trust-item">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffd700" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <div>
+                    <strong>PRODUTO OFICIAL</strong>
+                    <span>Licenciado e 100% original.</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffd700" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <div>
+                    <strong>ALTA QUALIDADE</strong>
+                    <span>Tecido premium e estampa resistente.</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffd700" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                <div>
+                    <strong>ATENDIMENTO HUMANO</strong>
+                    <span>Suporte rápido e atencioso.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contato">
+        <div class="footer__bg-symbol">&lt;/&gt;</div>
+        <div class="footer__grid">
+            <div class="footer__brand">
+                <div class="header__logo">
+                    <span class="logo-icon">&lt;/&gt;</span>
+                    <div>
+                        <span class="logo-text"></span> VNROCHA
+                        <span class="logo-tagline">Paixão por código. Paixão pelo Brasil.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__col">
+                <h4>Institucional</h4>
+                <a href="#">Sobre nós</a>
+                <a href="#">Política de Privacidade</a>
+                <a href="#">Trocas e Devoluções</a>
+            </div>
+            <div class="footer__col">
+                <h4>Ajuda</h4>
+                <a href="#">Perguntas Frequentes</a>
+                <a href="#">Como Comprar</a>
+                <a href="#">Formas de Pagamento</a>
+            </div>
+            <div class="footer__col">
+                <h4>Contato</h4>
+                <a href="tel:+5598986297045">(98) 98629-7045</a>
+                <a href="mailto:contato@devstore.com.br">contato: vr277229@gmail.com</a>
+                <a href="#">@vini_rocha019</a>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>&copy; 2026 Guilherme desenvolvedor. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
